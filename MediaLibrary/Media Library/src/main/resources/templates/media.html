@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Media Library</title>
+</head>
+<body>
+<h1>Media Library</h1>
+
+<!-- Upload title-only -->
+<form action="/media/add" method="post">
+    <input type="text" name="title" placeholder="Enter media title" required />
+    <button type="submit">Add Media</button>
+</form>
+
+<br>
+
+<!-- Upload image -->
+<form action="/media/upload" method="post" enctype="multipart/form-data">
+    <input type="text" name="title" placeholder="Enter title" required />
+    <input type="file" name="file" accept="image/*" required />
+    <button type="submit">Upload Image</button>
+</form>
+
+<br>
+
+<h2>Uploaded Images</h2>
+<ul>
+    <li th:each="media : ${mediaList}">
+        <p th:text="${media.title}">Media Title</p>
+        <img th:src="@{'/uploads/' + ${media.imageName}}" width="200" alt="Media Image" />
+    </li>
+</ul>
+
+</body>
+</html>
